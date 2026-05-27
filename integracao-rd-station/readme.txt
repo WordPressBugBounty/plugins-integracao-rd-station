@@ -3,8 +3,8 @@ Contributors: Filipe Mateus do Nascimento
 Donate link: -
 Tags: integrations, forms, contact form, rd station, resultados digitais
 Requires at least: 4.7
-Tested up to: 6.8.2
-Stable tag: 5.6.0
+Tested up to: 7.0
+Stable tag: 5.7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,14 @@ More info about the plugin setup: [https://github.com/ResultadosDigitais/rdstati
 More info about the version 5.0.0: [https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272](https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272)
 
 == Changelog ==
+
+= 5.7.0  =
+* Optimized tool selection* Optimization and refactoring of plugin security
+* New permission controls following WordPress platform best practices
+* Advanced isolation and protection of log files, reducing the exposure surface
+* Improved validation of critical configuration fields (tokens, integration data, and tracking)
+* Dedicated nonces for each administrative functionality, adding more robustness to AJAX operations
+* Updated and sanitized settings, compatibility, and templates for the latest WordPress
 
 = 5.6.0  =
 * Standardized log storage: Logs are now saved in the writable wp-content/uploads directory.

@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once(RDSM_SRC_DIR . '/events/rdsm_events_interface.php');
 
 class RDSMSettingsPageLoaded implements RDSMEventsInterface {
@@ -10,9 +15,8 @@ class RDSMSettingsPageLoaded implements RDSMEventsInterface {
   }
 
   public function check_authorization() {
-    if (!isset($_POST['rd_form_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['rd_form_nonce'])), 'rd-form-nonce')) {
-      wp_die( '0', 400 );
-    }
+    RDSMSecurityHelper::verify_editor_or_admin_ajax( 'rdsm-authorization-check-nonce', 'rdsm_authorization_check_nonce' );
+
     $response = array('token' => get_option('rdsm_access_token'));
     wp_send_json($response);
   }
@@ -20,6 +24,8 @@ class RDSMSettingsPageLoaded implements RDSMEventsInterface {
   public function print_log_filter_script() {
     $screen = get_current_screen();
     if ($screen && $screen->id !== 'settings_page_rdstation-settings-page') return;
+
+    $nonce = wp_create_nonce( 'rdsm-get-log-by-filter-nonce' );
     ?>
     <script>
       document.addEventListener('DOMContentLoaded', function () {
@@ -37,7 +43,13 @@ class RDSMSettingsPageLoaded implements RDSMEventsInterface {
 
         container.innerHTML = '<em>Loading...</em>\n\n';
 
-        fetch(ajaxurl + '?action=rdsm_get_log_by_filter&filter=' + encodeURIComponent(filter))
+        const params = new URLSearchParams({
+          action: 'rdsm_get_log_by_filter',
+          filter: filter,
+          rdsm_get_log_by_filter_nonce: '<?php echo esc_js( $nonce ); ?>'
+        });
+
+        fetch(ajaxurl + '?' + params.toString())
           .then(response => response.json())
           .then(data => {
             if (data.success) {
@@ -63,14 +75,12 @@ class RDSMSettingsPageLoaded implements RDSMEventsInterface {
               const html = blocks.map(blockLines => {
                 const blockText = blockLines.join('').trim();
 
-                // Determina a classe geral do bloco
                 const cssClass = blockText.includes('[ERROR]')
                   ? 'rdsm-log-error'
                   : blockText.includes('[SUCCESS]')
                     ? 'rdsm-log-success'
                     : 'rdsm-log-neutral';
 
-                // Separa a primeira linha (timestamp)
                 const timestamp = escapeHtml(blockLines[0]);
                 const contentLines = blockLines.slice(1).map(line => escapeHtml(line)).join('\n').trim();
 
@@ -92,7 +102,6 @@ class RDSMSettingsPageLoaded implements RDSMEventsInterface {
           });
       }
 
-      // Função para evitar XSS ao inserir texto como HTML
       function escapeHtml(text) {
         const div = document.createElement('div');
         div.textContent = text;
@@ -101,5 +110,4 @@ class RDSMSettingsPageLoaded implements RDSMEventsInterface {
     </script>
     <?php
   }
-  
 }

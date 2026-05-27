@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class RDSettingsFields {
   public function register_fields() {
     self::general_fields();

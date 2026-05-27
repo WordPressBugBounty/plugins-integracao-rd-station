@@ -1,14 +1,10 @@
 function RDSMWooCommerceFields() {
 
   this.getFields = function() {
-    var rd_form_nonce = document.getElementById("rd_form_nonce").value;
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: {
-        action: 'rdsm-woocommerce-fields',
-        rd_form_nonce
-      },
+      data: rdsmBuildAjaxData('woocommerceFields'),
       success: function(data) {
         renderFieldMapping(data);
       }

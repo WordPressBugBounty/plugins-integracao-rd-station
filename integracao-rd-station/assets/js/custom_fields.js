@@ -1,14 +1,10 @@
 function RDSMCustomFields() {
 
   this.checkAuthenticationRDSM = function() {
-    var rd_form_nonce = document.getElementById("rd_form_nonce").value;
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: { 
-        action: 'rdsm-authorization-check',
-        rd_form_nonce
-      },
+      data: rdsmBuildAjaxData('authorizationCheck'),
       success: function(data) {
         if (data.token) {
           displayConnectedAccountElements();
@@ -21,17 +17,14 @@ function RDSMCustomFields() {
   }
 
   function getCustomFieldsByFormId(form_id, type, post_id) {
-    var rd_form_nonce = document.getElementById("rd_form_nonce").value;
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: { 
-        action: 'rdsm-custom-fields',
+      data: rdsmBuildAjaxData('customFields', {
         form_id: form_id,
         type: type,
-        post_id: post_id,
-        rd_form_nonce
-      },
+        post_id: post_id
+      }),
       success: function(data) {
         if (data != null){
           renderFieldMapping(data, type, form_id);

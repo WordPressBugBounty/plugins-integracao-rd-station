@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once(RDSM_SRC_DIR . '/integrations/rdsm_integrations.php');
 
 class RDSMGravityFormsIntegration {

@@ -4,7 +4,7 @@
 Plugin Name: 	RD Station
 Plugin URI: 	https://wordpress.org/plugins/integracao-rdstation
 Description:  Integre seus formulários de contato do WordPress com o RD Station
-Version:      5.6.0
+Version:      5.7.0
 Author:       RD Station
 Author URI:   https://www.rdstation.com/
 License:      GPL2
@@ -25,6 +25,10 @@ You should have received a copy of the GNU General Public License
 along with Integração RD Station. If not, see https://www.gnu.org/licenses/gpl-2.0.html.
 
 */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 define('RDSM_PLUGIN_FILE', __FILE__);
 

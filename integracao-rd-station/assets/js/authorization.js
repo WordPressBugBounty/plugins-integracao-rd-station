@@ -2,7 +2,6 @@
   var SERVER_ORIGIN = 'https://wp.rd.services';
   var CLIENT_ID = 'c9d14ec8-2671-404e-b337-ebae63906a8b';
   var REDIRECT_URL = 'https://wp.rd.services/prod/oauth/callback';
-  var LEGACY_TOKENS_ENDPOINT = 'https://api.rd.services/platform/legacy/tokens';
   var AUTHENTICATION_ENDPOINT = 'https://api.rd.services/auth/dialog';
   var newWindowInstance = null;
   var settings;
@@ -28,16 +27,10 @@
     var disconnectButton = document.querySelector('.rd-oauth-disconnect');
 
     disconnectButton.addEventListener('click', function() {
-      var rd_form_nonce = document.getElementById("rd_form_nonce").value;
-      var data = { 
-        action: 'rdsm-disconnect-oauth',
-        rd_form_nonce
-      };
-
       jQuery.ajax({
         method: "POST",
         url: ajaxurl,
-        data: data,
+        data: rdsmBuildAjaxData('disconnectOauth'),
         success: function() {
           settings.displayDisconnectedAccountElements();
         }
@@ -50,20 +43,16 @@
   }
 
   function persist(message) {
-    jQuery(document).ready(function ($) {
+    jQuery(document).ready(function () {
       var tokens = JSON.parse(message.data);
-      var rd_form_nonce = document.getElementById("rd_form_nonce").value;
-      var data = {
-        action: 'rd-persist-tokens',
-        accessToken: tokens.accessToken,
-        refreshToken: tokens.refreshToken,
-        rd_form_nonce
-      };
 
       jQuery.ajax({
         method: "POST",
         url: ajaxurl,
-        data: data,
+        data: rdsmBuildAjaxData('persistTokens', {
+          accessToken: tokens.accessToken,
+          refreshToken: tokens.refreshToken
+        }),
         success: function() {
           settings.displayConnectedAccountElements();
           persistLegacyTokens(tokens.accessToken)

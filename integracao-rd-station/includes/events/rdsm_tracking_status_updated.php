@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once(RDSM_SRC_DIR . '/entities/rdsm_user_credentials.php');
 require_once(RDSM_SRC_DIR . '/client/rdsm_settings_api.php');
 require_once(RDSM_SRC_DIR . '/entities/rdsm_tracking_code.php');
@@ -11,9 +16,7 @@ class RDSMTrackingStatusUpdated implements RDSMEventsInterface {
   }
 
   public function update_tracking_code() {
-    if (!isset($_POST['rd_form_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['rd_form_nonce'])), 'rd-form-nonce')) {
-      wp_die( '0', 400 );
-    }
+    RDSMSecurityHelper::verify_admin_ajax( 'rdsm-update-tracking-code-status-nonce', 'rdsm_update_tracking_code_nonce' );
 
     if (!isset($_POST['checked'])) {
       wp_die('0', 400);

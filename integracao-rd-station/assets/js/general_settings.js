@@ -10,14 +10,10 @@ function RDSMGeneralSettings() {
 
   this.toggleElementsDisplay = function() {
     var settingElements = this;
-    var rd_form_nonce = document.getElementById("rd_form_nonce").value;
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: {
-        action: 'rdsm-authorization-check',
-        rd_form_nonce
-      },
+      data: rdsmBuildAjaxData('authorizationCheck'),
       success: function(data) {
         if (data.token) {
           settingElements.displayConnectedAccountElements();

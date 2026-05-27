@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class RDSettingsSection {
   public function register_sections() {
     add_settings_section(

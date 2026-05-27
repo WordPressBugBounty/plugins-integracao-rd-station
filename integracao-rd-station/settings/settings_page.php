@@ -1,12 +1,61 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once('settings_menu.php');
 require_once('settings_sections.php');
 require_once('settings_fields.php');
 
+function rdsm_sanitize_general_settings( $input ) {
+  if ( ! is_array( $input ) ) {
+    return array();
+  }
+
+  $output = array();
+  if ( isset( $input['enable_tracking_code'] ) ) {
+    $output['enable_tracking_code'] = ( 1 === (int) $input['enable_tracking_code'] ) ? 1 : 0;
+  }
+
+  return $output;
+}
+
+function rdsm_sanitize_woocommerce_settings( $input ) {
+  if ( ! is_array( $input ) ) {
+    return array();
+  }
+
+  $output = array();
+
+  if ( isset( $input['conversion_identifier'] ) ) {
+    $output['conversion_identifier'] = sanitize_text_field( $input['conversion_identifier'] );
+  }
+
+  if ( isset( $input['field_mapping'] ) && is_array( $input['field_mapping'] ) ) {
+    $output['field_mapping'] = map_deep( $input['field_mapping'], 'sanitize_text_field' );
+  }
+
+  return $output;
+}
+
 function initialize_rdstation_settings_page() {
-  register_setting('rdsm_general_settings', 'rdsm_general_settings');
-  register_setting('rdsm_woocommerce_settings', 'rdsm_woocommerce_settings');
+  register_setting(
+    'rdsm_general_settings',
+    'rdsm_general_settings',
+    array(
+      'type'              => 'array',
+      'sanitize_callback' => 'rdsm_sanitize_general_settings',
+    )
+  );
+  register_setting(
+    'rdsm_woocommerce_settings',
+    'rdsm_woocommerce_settings',
+    array(
+      'type'              => 'array',
+      'sanitize_callback' => 'rdsm_sanitize_woocommerce_settings',
+    )
+  );
 
   $sections = new RDSettingsSection;
   $sections->register_sections();
@@ -63,7 +112,6 @@ function rdstation_settings_page_callback() {
   </p>
 
   <form action='options.php' method='post'>
-  <input id="rd_form_nonce" name="rd_form_nonce" type="hidden" value="<?php echo esc_attr(wp_create_nonce('rd-form-nonce'))?>" />
     <?php
       switch ($active_tab) {
         case 'general':

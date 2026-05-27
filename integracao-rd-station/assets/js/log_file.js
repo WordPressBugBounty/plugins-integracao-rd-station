@@ -2,14 +2,10 @@ function RDSMLogFile() {
   var rdsm_log_screen = document.getElementById("rdsm_log_screen");
 
   this.loadLogFile = function() {
-    var rd_form_nonce = document.getElementById("rd_form_nonce").value;
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: {
-        action: 'rdsm-log-file',
-        rd_form_nonce
-      },
+      data: rdsmBuildAjaxData('loadLogFile'),
       success: function(data) {
         data.forEach(renderLogScreen);
       }
@@ -17,14 +13,10 @@ function RDSMLogFile() {
   }
 
   this.clearLogFile = function() {
-    var rd_form_nonce = document.getElementById("rd_form_nonce").value;
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: {
-        action: 'rdsm-clear-log-file',
-        rd_form_nonce
-      },
+      data: rdsmBuildAjaxData('clearLogFile'),
       success: function(data) {
         if (data == 0)
           rdsm_log_screen.value = "";

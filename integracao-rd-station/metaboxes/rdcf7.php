@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 	require_once('RD_Metabox.php');
 
 	class RDCF7 extends RD_Metabox {

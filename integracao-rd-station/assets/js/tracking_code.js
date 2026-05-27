@@ -9,15 +9,12 @@ var RDSMTrackingCode = (function RDSMTrackingCode() {
   }
 
   function updateTrackingCodeStatus(event) {
-    var rd_form_nonce = document.getElementById("rd_form_nonce").value;
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: {
-        action: 'rdsm-update-tracking-code-status',
-        checked: event.target.checked,
-        rd_form_nonce
-      }
+      data: rdsmBuildAjaxData('updateTrackingCode', {
+        checked: event.target.checked
+      })
     });
   }
 
