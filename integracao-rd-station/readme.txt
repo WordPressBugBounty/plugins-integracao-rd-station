@@ -4,7 +4,7 @@ Donate link: -
 Tags: integrations, forms, contact form, rd station, resultados digitais
 Requires at least: 4.7
 Tested up to: 7.0
-Stable tag: 5.7.0
+Stable tag: 5.7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,13 @@ More info about the plugin setup: [https://github.com/ResultadosDigitais/rdstati
 More info about the version 5.0.0: [https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272](https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272)
 
 == Changelog ==
+
+= 5.7.2 =
+* Fixed fatal error on plugin load when includes/helpers/rdsm_security_helper.php was missing from the installed package
+* Added bootstrap loader (includes/rdsm_bootstrap.php) with file existence checks before loading security dependencies
+* Replaced hard require in config.php with safe loading via plugin_dir_path() to improve compatibility across deploy environments
+* Admin notice is shown instead of a fatal error when required security files are missing, allowing site recovery without manual file edits
+* Added defensive fallbacks for logs, OAuth token persistence, and admin AJAX scripts when the security helper is unavailable
 
 = 5.7.0  =
 * Optimized tool selection* Optimization and refactoring of plugin security

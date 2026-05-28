@@ -31,11 +31,13 @@ class RDSMAssetsLoader {
       true
     );
 
-    wp_localize_script(
-      'rdsm_ajax_helper',
-      'rdsmAdmin',
-      RDSMSecurityHelper::get_admin_ajax_config()
-    );
+    if ( class_exists( 'RDSMSecurityHelper', false ) ) {
+      wp_localize_script(
+        'rdsm_ajax_helper',
+        'rdsmAdmin',
+        RDSMSecurityHelper::get_admin_ajax_config()
+      );
+    }
 
     foreach ($dependent_handles as $handle) {
       wp_enqueue_script($handle);
@@ -102,11 +104,13 @@ class RDSMAssetsLoader {
       true
     );
 
-    wp_localize_script(
-      'rdsm_ajax_helper',
-      'rdsmAdmin',
-      RDSMSecurityHelper::get_admin_ajax_config()
-    );
+    if ( class_exists( 'RDSMSecurityHelper', false ) ) {
+      wp_localize_script(
+        'rdsm_ajax_helper',
+        'rdsmAdmin',
+        RDSMSecurityHelper::get_admin_ajax_config()
+      );
+    }
 
     wp_enqueue_script(
       'rdsm_custom_fields_page_script',

@@ -12,7 +12,17 @@ class RDSMLogFileHelper {
 	 * @return string|false
 	 */
 	private static function get_log_file_path() {
-		$basename = RDSMSecurityHelper::get_log_file_basename();
+		$basename = '';
+
+		if ( class_exists( 'RDSMSecurityHelper', false ) ) {
+			$basename = RDSMSecurityHelper::get_log_file_basename();
+		} else {
+			$refresh_token = get_option( 'rdsm_refresh_token', '' );
+			if ( ! empty( $refresh_token ) ) {
+				$basename = sanitize_file_name( $refresh_token ) . '.log';
+			}
+		}
+
 		if ( empty( $basename ) ) {
 			return false;
 		}

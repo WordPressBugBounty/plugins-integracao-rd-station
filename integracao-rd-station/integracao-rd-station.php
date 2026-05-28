@@ -4,7 +4,7 @@
 Plugin Name: 	RD Station
 Plugin URI: 	https://wordpress.org/plugins/integracao-rdstation
 Description:  Integre seus formulários de contato do WordPress com o RD Station
-Version:      5.7.0
+Version:      5.7.2
 Author:       RD Station
 Author URI:   https://www.rdstation.com/
 License:      GPL2
@@ -30,9 +30,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define('RDSM_PLUGIN_FILE', __FILE__);
+define( 'RDSM_PLUGIN_FILE', __FILE__ );
+define( 'RDSM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
-require_once('config.php');
+require_once RDSM_PLUGIN_DIR . 'includes/rdsm_bootstrap.php';
+
+if ( ! rdsm_load_security_helper() ) {
+	add_action( 'admin_notices', 'rdsm_admin_notice_missing_security_helper' );
+}
+
+require_once RDSM_PLUGIN_DIR . 'config.php';
 
 require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 require_once('rd_custom_post_type.php');

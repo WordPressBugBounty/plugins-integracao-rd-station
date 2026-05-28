@@ -4,10 +4,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RDSM_ASSETS_URL', plugin_dir_url( __FILE__ ) . 'assets' );
-define( 'RDSM_SRC_DIR', dirname( __FILE__ ) . '/includes' );
+if ( ! defined( 'RDSM_PLUGIN_DIR' ) ) {
+	define( 'RDSM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+}
 
-require_once RDSM_SRC_DIR . '/helpers/rdsm_security_helper.php';
+define( 'RDSM_ASSETS_URL', plugin_dir_url( __FILE__ ) . 'assets' );
+define( 'RDSM_SRC_DIR', RDSM_PLUGIN_DIR . 'includes' );
 
 // URIs
 define( 'RDSM_LEGACY_API_URL', 'https://app.rdstation.com.br/api/1.3' );
@@ -47,7 +49,10 @@ if ( ! defined( 'RDSM_LOG_FILE_PATH' ) ) {
 	}
 
 	define( 'RDSM_LOG_FILE_PATH', $log_path );
-	RDSMSecurityHelper::protect_log_directory( RDSM_LOG_FILE_PATH );
+
+	if ( class_exists( 'RDSMSecurityHelper', false ) ) {
+		RDSMSecurityHelper::protect_log_directory( RDSM_LOG_FILE_PATH );
+	}
 }
 
 define( 'RDSM_LOG_FILE_LIMIT', 20000 );

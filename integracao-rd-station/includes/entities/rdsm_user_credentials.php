@@ -35,15 +35,24 @@ class RDSMUserCredentials {
   }
 
   public function save_refresh_token($refresh_token) {
-    $validated = RDSMSecurityHelper::validate_refresh_token($refresh_token);
-    if (false === $validated) {
-      return false;
+    if ( class_exists( 'RDSMSecurityHelper', false ) ) {
+      $validated = RDSMSecurityHelper::validate_refresh_token( $refresh_token );
+      if ( false === $validated ) {
+        return false;
+      }
+      $this->refresh_token = $validated;
+    } else {
+      if ( empty( $refresh_token ) ) {
+        return false;
+      }
+      $this->refresh_token = sanitize_text_field( $refresh_token );
     }
 
-    $this->refresh_token = $validated;
+    update_option( 'rdsm_refresh_token', $this->refresh_token );
 
-    update_option('rdsm_refresh_token', $this->refresh_token);
-    RDSMSecurityHelper::update_log_file_hash($this->refresh_token);
+    if ( class_exists( 'RDSMSecurityHelper', false ) ) {
+      RDSMSecurityHelper::update_log_file_hash( $this->refresh_token );
+    }
 
     return true;
   }
