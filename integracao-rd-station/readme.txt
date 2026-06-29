@@ -4,7 +4,7 @@ Donate link: -
 Tags: integrations, forms, contact form, rd station, resultados digitais
 Requires at least: 4.7
 Tested up to: 7.0
-Stable tag: 5.7.2
+Stable tag: 5.7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,17 @@ More info about the plugin setup: [https://github.com/ResultadosDigitais/rdstati
 More info about the version 5.0.0: [https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272](https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272)
 
 == Changelog ==
+
+= 5.7.4 =
+* Fixed fatal error on plugin activation caused by calling WP_Filesystem and log directory protection too early during plugin load
+* Deferred log directory setup and protection to the plugins_loaded hook, ensuring WordPress pluggable functions are available
+* Removed direct is_writable() call from config.php; writable path resolution now uses WP_Filesystem after WordPress is fully loaded
+* Replaced wp_date() with date_i18n() in log timestamps for compatibility with WordPress 4.7+
+* Added ABSPATH direct access protection to metaboxes/add_custom_scripts.php
+* Added fallback for FS_CHMOD_FILE when filesystem constants are not yet defined
+
+= 5.7.3 =
+* Fixing bug on add helpers files
 
 = 5.7.2 =
 * Fixed fatal error on plugin load when includes/helpers/rdsm_security_helper.php was missing from the installed package

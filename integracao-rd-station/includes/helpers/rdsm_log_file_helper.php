@@ -27,7 +27,7 @@ class RDSMLogFileHelper {
 			return false;
 		}
 
-		return trailingslashit( RDSM_LOG_FILE_PATH ) . $basename;
+		return trailingslashit( rdsm_log_file_path() ) . $basename;
 	}
 
 	/**
@@ -69,7 +69,7 @@ class RDSMLogFileHelper {
 			}
 		}
 
-		$time = wp_date( 'F jS Y, H:i P' );
+		$time = date_i18n( 'F jS Y, H:i P', current_time( 'timestamp' ) );
 		$log  = "#$time\n";
 
 		$lines = explode( "\n", trim( $value ) );

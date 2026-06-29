@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 add_filter('the_content', 'rdscript_display_hook',  10);
 
 add_action('wp_head', 'rdscript_display_hook_header');
