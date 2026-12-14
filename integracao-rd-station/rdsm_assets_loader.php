@@ -105,10 +105,12 @@ class RDSMAssetsLoader {
     );
 
     if ( class_exists( 'RDSMSecurityHelper', false ) ) {
+      // No editor de posts só são necessários os nonces das ações usadas nessa
+      // tela. Não expomos aqui nonces de operações administrativas sensíveis.
       wp_localize_script(
         'rdsm_ajax_helper',
         'rdsmAdmin',
-        RDSMSecurityHelper::get_admin_ajax_config()
+        RDSMSecurityHelper::get_admin_ajax_config( array( 'authorizationCheck', 'customFields' ) )
       );
     }
 

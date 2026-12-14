@@ -165,19 +165,16 @@ class RDSMSecurityHelper {
 	/**
 	 * Configuração localizada para scripts admin (nonces por ação AJAX).
 	 *
+	 * @param array|null $keys Restringe a configuração às chaves informadas.
+	 *                         Use null para expor todas as definições.
 	 * @return array
 	 */
-	public static function get_admin_ajax_config() {
+	public static function get_admin_ajax_config( $keys = null ) {
 		$definitions = array(
 			'persistTokens'           => array(
 				'action'       => 'rd-persist-tokens',
 				'nonce_action' => 'rd-persist-tokens-nonce',
 				'nonce_key'    => 'rd_persist_tokens_nonce',
-			),
-			'persistLegacyTokens'     => array(
-				'action'       => 'rd-persist-legacy-tokens',
-				'nonce_action' => 'rd-persist-legacy-tokens-nonce',
-				'nonce_key'    => 'rd_persist_legacy_tokens_nonce',
 			),
 			'disconnectOauth'         => array(
 				'action'       => 'rdsm-disconnect-oauth',
@@ -221,8 +218,14 @@ class RDSMSecurityHelper {
 			),
 		);
 
+		$allowed_keys = is_array( $keys ) ? array_flip( $keys ) : null;
+
 		$nonces = array();
 		foreach ( $definitions as $key => $definition ) {
+			if ( null !== $allowed_keys && ! isset( $allowed_keys[ $key ] ) ) {
+				continue;
+			}
+
 			$nonces[ $key ] = array_merge(
 				$definition,
 				array( 'value' => wp_create_nonce( $definition['nonce_action'] ) )

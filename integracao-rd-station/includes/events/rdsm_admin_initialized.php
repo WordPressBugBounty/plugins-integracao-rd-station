@@ -19,7 +19,7 @@ class RDSMAdminInitialized implements RDSMEventsInterface {
   }
 
   public function admin_init_hooks() {
-    initialize_rdstation_settings_page();
+    rdsm_initialize_settings_page();
     $base_migrated = get_option('rdsm_base_migrated');
   }
 

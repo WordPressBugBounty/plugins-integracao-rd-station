@@ -39,7 +39,7 @@ function rdsm_sanitize_woocommerce_settings( $input ) {
   return $output;
 }
 
-function initialize_rdstation_settings_page() {
+function rdsm_initialize_settings_page() {
   register_setting(
     'rdsm_general_settings',
     'rdsm_general_settings',
@@ -64,7 +64,7 @@ function initialize_rdstation_settings_page() {
   $fields->register_fields();
 }
 
-function rdstation_settings_page_callback() {
+function rdsm_settings_page_callback() {
   $active_tab = rdsm_active_tab();
   ?>
 
@@ -240,6 +240,7 @@ function rdsm_tracking_code_warning_html() { ?>
 
 // HELPER METHODS
 function rdsm_active_tab() {
+  // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Uso apenas para exibição da aba ativa, sem processamento de dados.
   return $active_tab = isset($_GET['tab']) ? sanitize_text_field(wp_unslash($_GET['tab'])) : 'general';
 }
 

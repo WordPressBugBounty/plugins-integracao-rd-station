@@ -25,13 +25,13 @@ define( 'RDSM_CONTACTS_FIELDS', '/platform/contacts/fields' );
 
 // Caminho padrão; resolução de fallback e proteção rodam em plugins_loaded.
 if ( ! defined( 'RDSM_LOG_FILE_PATH' ) ) {
-	$default_path = WP_CONTENT_DIR . '/rdstation_logs';
+	$rdsm_default_path = WP_CONTENT_DIR . '/rdstation_logs';
 
-	if ( ! is_dir( $default_path ) ) {
-		wp_mkdir_p( $default_path );
+	if ( ! is_dir( $rdsm_default_path ) ) {
+		wp_mkdir_p( $rdsm_default_path );
 	}
 
-	define( 'RDSM_LOG_FILE_PATH', $default_path );
+	define( 'RDSM_LOG_FILE_PATH', $rdsm_default_path );
 }
 
 define( 'RDSM_LOG_FILE_LIMIT', 20000 );

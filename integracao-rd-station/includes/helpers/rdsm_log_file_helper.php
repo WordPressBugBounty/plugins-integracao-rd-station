@@ -47,6 +47,19 @@ class RDSMLogFileHelper {
 	}
 
 	/**
+	 * Registra mensagem de diagnóstico apenas quando WP_DEBUG está ativo.
+	 *
+	 * @param string $message Mensagem a ser registrada.
+	 * @return void
+	 */
+	private static function debug_log( $message ) {
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Log de diagnóstico restrito a WP_DEBUG.
+			error_log( $message );
+		}
+	}
+
+	/**
 	 * Escreve no arquivo de log, garantindo a criação do diretório, controle de concorrência e limite de tamanho.
 	 *
 	 * @param string $value O valor a ser escrito no log.
@@ -62,9 +75,7 @@ class RDSMLogFileHelper {
 
 		if ( ! is_dir( $dir_path ) ) {
 			if ( ! wp_mkdir_p( $dir_path ) ) {
-				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-					error_log( "Falha ao criar diretório de log: {$dir_path}" );
-				}
+				self::debug_log( "Falha ao criar diretório de log: {$dir_path}" );
 				return false;
 			}
 		}
@@ -80,9 +91,7 @@ class RDSMLogFileHelper {
 
 		$filesystem = self::get_filesystem();
 		if ( empty( $filesystem ) ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( "Falha ao inicializar WP_Filesystem para log: {$file_path}" );
-			}
+			self::debug_log( "Falha ao inicializar WP_Filesystem para log: {$file_path}" );
 			return false;
 		}
 
@@ -95,9 +104,7 @@ class RDSMLogFileHelper {
 		}
 
 		if ( ! $filesystem->put_contents( $file_path, $existing . $log, FS_CHMOD_FILE ) ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( "Falha ao escrever no arquivo de log: {$file_path}" );
-			}
+			self::debug_log( "Falha ao escrever no arquivo de log: {$file_path}" );
 			return false;
 		}
 
@@ -118,9 +125,7 @@ class RDSMLogFileHelper {
 
 		$filesystem = self::get_filesystem();
 		if ( empty( $filesystem ) || ! $filesystem->exists( $file_path ) ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( "Arquivo de log não encontrado ou não legível: {$file_path}" );
-			}
+			self::debug_log( "Arquivo de log não encontrado ou não legível: {$file_path}" );
 			return array();
 		}
 
@@ -146,17 +151,13 @@ class RDSMLogFileHelper {
 
 		$filesystem = self::get_filesystem();
 		if ( empty( $filesystem ) || ! $filesystem->exists( $file_path ) ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( "Arquivo de log não encontrado ou não legível: {$file_path}" );
-			}
+			self::debug_log( "Arquivo de log não encontrado ou não legível: {$file_path}" );
 			return false;
 		}
 
 		$file_content = $filesystem->get_contents( $file_path );
 		if ( false === $file_content ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( "Erro ao ler arquivo de log: {$file_path}" );
-			}
+			self::debug_log( "Erro ao ler arquivo de log: {$file_path}" );
 			return false;
 		}
 
@@ -266,16 +267,14 @@ class RDSMLogFileHelper {
 
 		$filesystem = self::get_filesystem();
 		if ( empty( $filesystem ) ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( "Falha ao inicializar WP_Filesystem para limpar log: {$file_path}" );
-			}
+			self::debug_log( "Falha ao inicializar WP_Filesystem para limpar log: {$file_path}" );
 			return false;
 		}
 
 		$result = $filesystem->put_contents( $file_path, '', FS_CHMOD_FILE );
 
-		if ( ! $result && defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( "Falha ao limpar o arquivo de log: {$file_path}" );
+		if ( ! $result ) {
+			self::debug_log( "Falha ao limpar o arquivo de log: {$file_path}" );
 		}
 
 		return (bool) $result;

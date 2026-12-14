@@ -18,9 +18,11 @@ class RDSMTrackingStatusUpdated implements RDSMEventsInterface {
   public function update_tracking_code() {
     RDSMSecurityHelper::verify_admin_ajax( 'rdsm-update-tracking-code-status-nonce', 'rdsm_update_tracking_code_nonce' );
 
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce validado em verify_admin_ajax().
     if (!isset($_POST['checked'])) {
       wp_die('0', 400);
     }
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce validado em verify_admin_ajax().
     $enabled = sanitize_text_field(wp_unslash($_POST['checked']));
     $access_token = get_option('rdsm_access_token');
     $refresh_token = get_option('rdsm_refresh_token');

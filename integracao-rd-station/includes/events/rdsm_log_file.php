@@ -31,6 +31,7 @@ class RDSMLogFile implements RDSMEventsInterface {
   public function get_log_by_filter() {
     RDSMSecurityHelper::verify_admin_ajax( 'rdsm-get-log-by-filter-nonce', 'rdsm_get_log_by_filter_nonce' );
 
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce validado em verify_admin_ajax().
     $filter = isset($_REQUEST['filter']) ? sanitize_text_field(wp_unslash($_REQUEST['filter'])) : 'all';
     $logs = RDSMLogFileHelper::get_filtered_logs($filter);
 

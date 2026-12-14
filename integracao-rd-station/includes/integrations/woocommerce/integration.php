@@ -27,6 +27,7 @@ class RDSMWoocommerceIntegration {
 
   public function send_resource_to_rd($order_id) {
     $order = new WC_Order($order_id);
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Hook do checkout do WooCommerce, cujo nonce é validado pelo próprio WooCommerce antes do disparo.
     $this->conversion_data = $this->build_conversion_data($_POST);
     $this->add_product_information($order);
     $this->resource->build_payload($this->conversion_data, $order_id, 'woo_commerce');

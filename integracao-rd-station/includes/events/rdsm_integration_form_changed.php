@@ -16,15 +16,25 @@ class RDSMIntegrationFormChanged implements RDSMEventsInterface {
   }
 
   public function get_custom_fields() {
+    // Valida o nonce antes de ler qualquer dado da requisição.
+    check_ajax_referer( 'rdsm-custom-fields-nonce', 'rdsm_custom_fields_nonce' );
+
     if (!isset($_POST['form_id']) || !isset($_POST['post_id']) || !isset($_POST['type'])) {
       wp_die('0', 400);
     }
 
     $form_id = sanitize_text_field(wp_unslash($_POST['form_id']));
     $post_id = absint(wp_unslash($_POST['post_id']));
-
-    RDSMSecurityHelper::verify_admin_ajax( 'rdsm-custom-fields-nonce', 'rdsm_custom_fields_nonce', 'edit_post', $post_id );
     $integrationType = sanitize_text_field(wp_unslash($_POST['type']));
+
+    if ( ! current_user_can( 'edit_post', $post_id ) ) {
+      wp_die(
+        esc_html__( 'Unauthorized', 'integracao-rd-station' ),
+        esc_html__( 'Forbidden', 'integracao-rd-station' ),
+        array( 'response' => 403 )
+      );
+    }
+
     $select_items = array();
     $contacts_fields = $this->rdstation_fields();
     $fields = $contacts_fields["fields"];

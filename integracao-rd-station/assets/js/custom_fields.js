@@ -6,7 +6,7 @@ function RDSMCustomFields() {
       method: 'POST',
       data: rdsmBuildAjaxData('authorizationCheck'),
       success: function(data) {
-        if (data.token) {
+        if (data.connected) {
           displayConnectedAccountElements();
           loadMappingFields();
         } else {

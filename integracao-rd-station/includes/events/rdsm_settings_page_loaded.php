@@ -17,8 +17,11 @@ class RDSMSettingsPageLoaded implements RDSMEventsInterface {
   public function check_authorization() {
     RDSMSecurityHelper::verify_editor_or_admin_ajax( 'rdsm-authorization-check-nonce', 'rdsm_authorization_check_nonce' );
 
-    $response = array('token' => get_option('rdsm_access_token'));
-    wp_send_json($response);
+    // Nunca devolve o token OAuth armazenado. O frontend só precisa saber se o
+    // site está conectado, portanto respondemos apenas com um booleano.
+    $access_token = get_option('rdsm_access_token');
+
+    wp_send_json(array('connected' => !empty($access_token)));
   }
 
   public function print_log_filter_script() {

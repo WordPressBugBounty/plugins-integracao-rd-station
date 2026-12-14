@@ -55,7 +55,6 @@
         }),
         success: function() {
           settings.displayConnectedAccountElements();
-          persistLegacyTokens(tokens.accessToken)
         }
       });
     });

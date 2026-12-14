@@ -15,7 +15,7 @@ function RDSMGeneralSettings() {
       method: 'POST',
       data: rdsmBuildAjaxData('authorizationCheck'),
       success: function(data) {
-        if (data.token) {
+        if (data.connected) {
           settingElements.displayConnectedAccountElements();
           settingElements.displayConnectedbox();
         } else {

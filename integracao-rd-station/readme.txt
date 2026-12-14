@@ -3,8 +3,8 @@ Contributors: Filipe Mateus do Nascimento
 Donate link: -
 Tags: integrations, forms, contact form, rd station, resultados digitais
 Requires at least: 4.7
-Tested up to: 7.0
-Stable tag: 5.7.4
+Tested up to: 7.2
+Stable tag: 5.7.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,16 @@ More info about the plugin setup: [https://github.com/ResultadosDigitais/rdstati
 More info about the version 5.0.0: [https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272](https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272)
 
 == Changelog ==
+
+= 5.7.5 =
+* Security: the `rdsm-authorization-check` AJAX action no longer returns the stored OAuth access token. It now responds only with a boolean indicating whether the site is connected.
+* Security: sensitive admin nonces are no longer exposed on the post editor screen; only the nonces used by that screen are localized.
+* Security: the custom fields AJAX action now validates its nonce before reading any request data.
+* Fixed Plugin Check warnings (nonce verification, direct `$_GET`/`$_REQUEST` access, `error_log()` usage, global function/variable prefixes).
+* Fixed the OAuth token persistence AJAX response, which passed an object to `wp_kses_post()` and could cause a fatal error.
+* Removed the dead legacy token persistence flow (`persistLegacyTokens`), which referenced a JavaScript function and PHP class removed in a previous release.
+* Updated "Tested up to" to WordPress 7.2.
+* Thanks to vuxvinh for responsibly reporting the OAuth token disclosure (reported via WPScan/Jetpack).
 
 = 5.7.4 =
 * Fixed fatal error on plugin activation caused by calling WP_Filesystem and log directory protection too early during plugin load

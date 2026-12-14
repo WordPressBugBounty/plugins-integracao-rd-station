@@ -4,13 +4,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_filter('the_content', 'rdscript_display_hook',  10);
+add_filter('the_content', 'rdsm_display_hook',  10);
 
-add_action('wp_head', 'rdscript_display_hook_header');
-add_action('wp_footer', 'rdscript_display_hook_footer');
+add_action('wp_head', 'rdsm_display_hook_header');
+add_action('wp_footer', 'rdsm_display_hook_footer');
 
 // execute the scripts on page and single posts
-function rdscript_display_hook_header() {
+function rdsm_display_hook_header() {
     global $post;
 
     if (is_single() || is_page()) {
@@ -21,7 +21,7 @@ function rdscript_display_hook_header() {
     return;
 }
 
-function rdscript_display_hook_footer() {
+function rdsm_display_hook_footer() {
     global $post;
     
     if (is_single() || is_page()) {
@@ -32,7 +32,7 @@ function rdscript_display_hook_footer() {
     return;
 }
 
-function rdscript_display_hook($content='') {
+function rdsm_display_hook($content='') {
     global $post;
     $contents = $content;
 
@@ -44,7 +44,7 @@ function rdscript_display_hook($content='') {
 }
 
 // Displays a box that allows users to insert the scripts for the post or page
-function rdscript_metaboxs($post) {
+function rdsm_metaboxs($post) {
     // Use nonce for verification
     wp_nonce_field(plugin_basename(__FILE__), 'rd_noncename');
     ?>
@@ -71,11 +71,11 @@ function rdscript_metaboxs($post) {
 }
 
 // Add the meta box to post and page
-function rd_custom_script_meta_box() {
+function rdsm_custom_script_meta_box() {
     add_meta_box(
         'rd_custom_script',
         __('Add RD Station scripts', 'integracao-rd-station'),
-        'rdscript_metaboxs',
+        'rdsm_metaboxs',
         'post',
         'advanced'
     );
@@ -83,15 +83,15 @@ function rd_custom_script_meta_box() {
     add_meta_box(
         'rd_custom_script',
         __('Add RD Station scripts', 'integracao-rd-station'),
-        'rdscript_metaboxs',
+        'rdsm_metaboxs',
         'page',
         'advanced'
     );
 }
-add_action('admin_menu', 'rd_custom_script_meta_box');
+add_action('admin_menu', 'rdsm_custom_script_meta_box');
 
 // When the post is updating, save the script.
-function rdscript_updates($pID) {
+function rdsm_updates($pID) {
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
 
     $rd_noncename = isset($_POST['rd_noncename']) ? sanitize_text_field(wp_unslash($_POST['rd_noncename'])) : '';
@@ -121,4 +121,4 @@ function rdscript_updates($pID) {
         update_post_meta($pID, $meta_key, $text);
     }
 }
-add_action('save_post', 'rdscript_updates');
+add_action('save_post', 'rdsm_updates');
